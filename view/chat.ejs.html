@@ -1,0 +1,32 @@
+<% layout('layouts/main') %>
+<h1>Chatbot</h1>
+<div>
+  <div id="conversation" style="border:1px solid #ccc;padding:10px; height:300px; overflow:auto"></div>
+  <form id="chatForm">
+    <input id="message" autocomplete="off" placeholder="Ketik pesan..." style="width:70%">
+    <button>Send</button>
+  </form>
+</div>
+
+<script>
+document.getElementById('chatForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('message').value;
+  if (!msg.trim()) return;
+  const conv = document.getElementById('conversation');
+  conv.innerHTML += '<div><b>You:</b> ' + msg + '</div>';
+  document.getElementById('message').value = '';
+  const r = await fetch('/api/chat', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ message: msg })
+  });
+  const data = await r.json();
+  if (data.error) {
+    conv.innerHTML += '<div style="color:red"><b>Error:</b> ' + (data.error || JSON.stringify(data)) + '</div>';
+  } else {
+    conv.innerHTML += '<div><b>Bot:</b> ' + data.reply + '</div>';
+  }
+  conv.scrollTop = conv.scrollHeight;
+});
+</script>

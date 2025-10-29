@@ -1,0 +1,35 @@
+<% layout('layout') %>
+<h1>Admin Page - Produk & Pembelian</h1>
+
+<h2>Produk Tersedia</h2>
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Nama</th>
+    <th>Harga</th>
+    <th>Stok</th>
+  </tr>
+  <% produk.forEach(p => { %>
+  <tr>
+    <td><%= p.id %></td>
+    <td><%= p.nama %></td>
+    <td><%= p.harga %></td>
+    <td><%= p.jumlah %></td>
+  </tr>
+  <% }) %>
+</table>
+
+<h2>Input Pembelian</h2>
+<form action="/beli" method="POST">
+  <label>Produk ID: <input type="number" name="produk_id" required></label>
+  <label>Jumlah: <input type="number" name="jumlah" required></label>
+  <button type="submit">Beli</button>
+</form>
+
+<h2>Cancel Pembelian</h2>
+<form action="/cancel" method="POST">
+  <label>Pembelian ID: <input type="number" name="id" required></label>
+  <label>Produk ID: <input type="number" name="produk_id" required></label>
+  <label>Jumlah: <input type="number" name="jumlah" required></label>
+  <button type="submit">Cancel</button>
+</form>

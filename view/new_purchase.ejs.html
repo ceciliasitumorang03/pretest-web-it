@@ -1,0 +1,15 @@
+<% layout('layouts/main') %>
+<h1>New Purchase</h1>
+<% if (error) { %><p style="color:red"><%= error %></p><% } %>
+<form method="POST" action="/admin/purchases">
+  <label>Product:
+    <select name="product_id">
+      <% products.forEach(p => { %>
+        <option value="<%= p.id %>"><%= p.name %> (Stock: <%= p.quantity ?? 0 %>) - Rp <%= p.price %></option>
+      <% }) %>
+    </select>
+  </label><br><br>
+  <label>Qty: <input type="number" name="qty" value="1" min="1"></label><br><br>
+  <label>Customer name: <input name="customer_name"></label><br><br>
+  <button type="submit">Submit</button>
+</form>

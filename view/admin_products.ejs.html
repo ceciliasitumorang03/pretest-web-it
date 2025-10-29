@@ -1,0 +1,13 @@
+<% layout('layouts/main') %>
+<h1>Products & Stock</h1>
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr><th>ID</th><th>Name</th><th>Price</th><th>Stock</th></tr>
+  <% products.forEach(p => { %>
+    <tr>
+      <td><%= p.id %></td>
+      <td><%= p.name %></td>
+      <td>Rp <%= p.price %></td>
+      <td><%= p.quantity ?? 0 %></td>
+    </tr>
+  <% }) %>
+</table>

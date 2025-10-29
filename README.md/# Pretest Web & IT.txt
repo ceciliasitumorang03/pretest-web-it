@@ -1,0 +1,21 @@
+# Pretest Web & IT
+
+Project ini adalah pretest Web Developer & IT Support, mencakup:
+- Admin Page untuk input dan cancel pembelian
+- Chatbot AI terintegrasi OpenAI (ChatGPT)
+
+## Cara Jalankan
+
+1. Clone repository:
+2. Masuk ke folder project:
+3. Install dependencies:
+4. Buat file `.env` di root project:
+5. Inisialisasi database (opsional jika pakai script init):
+6. Jalankan server:
+7. Akses aplikasi:
+- Admin Page: [http://localhost:3000/admin](http://localhost:3000/admin)
+- Chatbot AI: [http://localhost:3000/chatbot](http://localhost:3000/chatbot)
+
+## Catatan
+- Jangan commit file `.env` ke Github.
+- Pastikan MySQL sudah terinstall dan database `pretest_web_it` sudah dibuat.

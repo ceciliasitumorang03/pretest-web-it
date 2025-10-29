@@ -1,0 +1,23 @@
+<% layout('layouts/main') %>
+<h1>Purchases</h1>
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr><th>ID</th><th>Product</th><th>Qty</th><th>Total</th><th>Customer</th><th>Status</th><th>Created</th><th>Action</th></tr>
+  <% purchases.forEach(p => { %>
+    <tr>
+      <td><%= p.id %></td>
+      <td><%= p.product_name %></td>
+      <td><%= p.qty %></td>
+      <td>Rp <%= p.total_price %></td>
+      <td><%= p.customer_name || '-' %></td>
+      <td><%= p.status %></td>
+      <td><%= p.created_at %></td>
+      <td>
+        <% if (p.status !== 'cancelled') { %>
+          <form method="POST" action="/admin/purchases/<%= p.id %>/cancel" style="display:inline">
+            <button type="submit" onclick="return confirm('Cancel purchase?')">Cancel</button>
+          </form>
+        <% } else { %> Cancelled <% } %>
+      </td>
+    </tr>
+  <% }) %>
+</table>
